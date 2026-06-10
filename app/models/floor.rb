@@ -1,4 +1,4 @@
-class Floor < ActiveRecord::Base
+class Floor < ApplicationRecord
 
   # FIELDS: name, position, map, location_id, deleted
 

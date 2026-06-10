@@ -1,4 +1,4 @@
-class Area < ActiveRecord::Base
+class Area < ApplicationRecord
   # FIELDS: name, department, specia_access, map, notes, floor_id, location_id
 
   ## UPLOADER

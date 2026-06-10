@@ -1,4 +1,4 @@
-class Location < ActiveRecord::Base
+class Location < ApplicationRecord
   # FIELDS: name, ip_subnets, address, floors deleted  
 
   ## RELATIONS

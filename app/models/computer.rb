@@ -1,6 +1,6 @@
 require "ipaddress"
 
-class Computer < ActiveRecord::Base
+class Computer < ApplicationRecord
 
   ## CONSTANTS
   STAY_ALIVE_INTERVAL = Rails.application.config.stay_alive_interval # 15.minutes
@@ -9,10 +9,10 @@ class Computer < ActiveRecord::Base
   STAFF_USE = "staff"
 
   ## RELATIONS
-  belongs_to :location
-  belongs_to :floor
-  belongs_to :area
-  belongs_to :image
+  belongs_to :location, required: false
+  belongs_to :floor, required: false
+  belongs_to :area, required: false
+  belongs_to :image, required: false
 
   has_many :activity_entries, class_name: "ComputerActivityLog"
 

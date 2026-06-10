@@ -1,4 +1,4 @@
-class Server < ActiveRecord::Base
+class Server < ApplicationRecord
 
   ## Constants
   OS_NAMES = ["", "Ubuntu", "CentOS", "Fedora", "Debian", "Red Hat", "Slackware", "openSUSE", "Linux Mint", "Gentoo", "Other Linux", "Windows", "OS X"]

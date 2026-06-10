@@ -1,4 +1,4 @@
-class SoftwarePackage < ActiveRecord::Base
+class SoftwarePackage < ApplicationRecord
 
   ## RELATIONS
   belongs_to :image

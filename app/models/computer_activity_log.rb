@@ -1,4 +1,4 @@
-class ComputerActivityLog < ActiveRecord::Base
+class ComputerActivityLog < ApplicationRecord
   # FIELDS: computer_id, ip, activity_date, action, username
 
   ## CONSTANTS
