@@ -47,6 +47,8 @@ Rails.application.configure do
   config.stay_alive_interval = 15.minutes
 
 
-  config.middleware.insert_after ActionDispatch::Static, Rack::LiveReload
+  if defined?(Rack::LiveReload)
+    config.middleware.insert_after ActionDispatch::Static, Rack::LiveReload
+  end
 
 end

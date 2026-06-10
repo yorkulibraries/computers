@@ -16,10 +16,12 @@ class StatusControllerTest < ActionController::TestCase
   should "retrun correct data based on status" do
     @before_interval = (Computer::STAY_ALIVE_INTERVAL - 5.minute).ago
     @after_interval =  (Computer::STAY_ALIVE_INTERVAL + 5.minutes).ago
+    area = create(:area)
+    attached_attributes = { location: area.location, floor: area.floor, area: area }
 
-    create_list(:computer, 2, last_user_activity: @after_interval ) # not keeping alive
-    create_list(:computer, 4, last_user_activity: @before_interval) # keeping alive
-    create_list(:computer, 3, last_user_activity: nil) # never kept alive
+    create_list(:computer, 2, attached_attributes.merge(last_user_activity: @after_interval)) # not keeping alive
+    create_list(:computer, 4, attached_attributes.merge(last_user_activity: @before_interval)) # keeping alive
+    create_list(:computer, 3, attached_attributes.merge(last_user_activity: nil)) # never kept alive
 
     get :by_status, status: "not_staying_active"
     computers = assigns(:computers)

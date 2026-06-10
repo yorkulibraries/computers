@@ -1,16 +1,17 @@
-source 'http://rubygems.org'
+source 'https://rubygems.org'
 
 gem 'rails', '4.2.11.1'
 
 
 ## DATABASES
-gem 'mysql2', '0.5.3'
+group :production do
+  gem 'mysql2', '0.5.3'
+end
 
 ## RAILS DEPENDENCIES
 gem 'sass-rails', '~> 5.0'
 gem 'uglifier', '>= 1.3.0'
 gem 'coffee-rails', '~> 4.1.0'
-gem 'therubyracer', platforms: :ruby
 gem 'jbuilder', '~> 2.0'
 gem 'sdoc', '~> 0.4.0', group: :doc
 
@@ -18,8 +19,7 @@ gem 'sdoc', '~> 0.4.0', group: :doc
 gem "tilt", "1.4.1"
 gem 'jquery-rails', "4.0.3"
 gem 'jquery-ui-rails', "4.2.0"
-gem 'less-rails', "2.8.0"
-gem 'twitter-bootstrap-rails', "3.2.2"
+gem 'bootstrap-sass', '3.3.7'
 gem 'simple_form', "3.1.0"
 gem "font-awesome-rails", '4.6.3.1'
 
@@ -58,17 +58,22 @@ group :development, :test do
   gem 'database_cleaner', "1.2.0"
 
   ## development helpers
-  gem "populator", git: "https://github.com/ryanb/populator.git"
   gem "faker", "1.4.3"
 
   ## user sim testing
   gem "capybara", "2.1.0"
 
+end
+
+group :populate do
+  gem "populator", git: "https://github.com/ryanb/populator.git", require: false
+end
+
+group :live_reload do
   ## autoreload
   gem "guard-minitest", "2.4.4"
   gem 'guard-livereload', "2.4.0", require: false
   gem "rack-livereload", "0.3.16"
-
 end
 
 gem 'web-console', '~> 2.0', group: :development

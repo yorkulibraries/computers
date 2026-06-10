@@ -1,16 +1,27 @@
 default: &default
   encoding: utf8
-  adapter: <%= ENV["DB_ADAPTER"] || "mysql2" %>
-  url: <%= ENV["DATABASE_URL"] %>
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   timeout: 10000
 
 development:
   <<: *default
+  adapter: <%= ENV["DB_ADAPTER"] || "sqlite3" %>
+  database: <%= ENV["DB_DATABASE"] || "db/development.sqlite3" %>
+<% if ENV["DATABASE_URL"] %>
+  url: <%= ENV["DATABASE_URL"] %>
+<% end %>
 
 test:
   <<: *default
+  adapter: <%= ENV["DB_ADAPTER"] || "sqlite3" %>
+  database: <%= ENV["DB_DATABASE"] || "db/test.sqlite3" %>
+<% if ENV["DATABASE_URL"] %>
+  url: <%= ENV["DATABASE_URL"] %>
+<% end %>
 
 production:
   <<: *default
-
+  adapter: <%= ENV["DB_ADAPTER"] || "mysql2" %>
+<% if ENV["DATABASE_URL"] %>
+  url: <%= ENV["DATABASE_URL"] %>
+<% end %>
