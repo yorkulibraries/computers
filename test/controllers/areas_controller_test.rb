@@ -90,7 +90,7 @@ class AreasControllerTest < ActionController::TestCase
 
      should "show attach_computers form" do
        area = create(:area, location: @location)
-       xhr :get, :attach_computers_form, location_id: @location.id, id: area.id, format: :js
+       xhr_get :attach_computers_form, location_id: @location.id, id: area.id, format: :js
        assert_response :success
      end
 
@@ -101,7 +101,7 @@ class AreasControllerTest < ActionController::TestCase
 
        assert_equal 0, area.computers.count, "Zero to start with"
 
-       xhr :post, :attach_computers, location_id: @location.id, id: area.id, computer_list: ips
+       xhr_post :attach_computers, location_id: @location.id, id: area.id, computer_list: ips
        assert_response :success
        assert_equal 4, area.computers.count, "Should be 4"
      end

@@ -56,6 +56,7 @@ group :development, :test do
   gem 'shoulda-matchers', "2.8.0"
   gem 'shoulda-context', "1.2.1"
   gem 'database_cleaner', "1.2.0"
+  gem 'rails-controller-testing'
 
   ## development helpers
   gem "faker", "1.4.3"

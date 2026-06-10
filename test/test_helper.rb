@@ -25,4 +25,20 @@ class ActionController::TestCase
     session[:user_id] = user.id
   end
 
+  def xhr_get(action, parameters = nil, session = nil, flash = nil)
+    xhr_request(:get, action, parameters, session, flash)
+  end
+
+  def xhr_post(action, parameters = nil, session = nil, flash = nil)
+    xhr_request(:post, action, parameters, session, flash)
+  end
+
+  def xhr_request(method, action, parameters = nil, session = nil, flash = nil)
+    if Rails::VERSION::MAJOR >= 5
+      public_send(method, action, params: parameters || {}, session: session || {}, flash: flash || {}, xhr: true)
+    else
+      xhr method, action, parameters, session, flash
+    end
+  end
+
 end

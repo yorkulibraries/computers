@@ -96,7 +96,7 @@ class ImagesControllerTest < ActionController::TestCase
 
       assert_equal 0, image.computers.count, "Zero to start with"
 
-      xhr :post, :attach_computers_to, id: image.id, computer_list: ips
+      xhr_post :attach_computers_to, id: image.id, computer_list: ips
       assert_response :success
       assert_equal 4, image.computers.count, "Should be 4"
     end
