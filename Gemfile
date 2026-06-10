@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-gem 'rails', '4.2.11.1'
+gem 'rails', '~> 5.0.0'
 
 
 ## DATABASES
@@ -12,15 +12,17 @@ end
 gem 'sass-rails', '~> 5.0'
 gem 'uglifier', '>= 1.3.0'
 gem 'coffee-rails', '~> 4.1.0'
+gem 'globalid', '< 1.0'
 gem 'jbuilder', '~> 2.0'
+gem 'nokogiri', '< 1.14'
 gem 'sdoc', '~> 0.4.0', group: :doc
 
 ## TWITTER BOOTSTRAP, SIMPLE_FORM & FONTAWESOME
 gem "tilt", "1.4.1"
-gem 'jquery-rails', "4.0.3"
+gem 'jquery-rails', "~> 4.4"
 gem 'jquery-ui-rails', "4.2.0"
 gem 'bootstrap-sass', '3.3.7'
-gem 'simple_form', "3.1.0"
+gem 'simple_form', "~> 3.5.0"
 gem "font-awesome-rails", '4.6.3.1'
 
 ## TOOLS AND PLUGINS
@@ -79,4 +81,4 @@ end
 
 gem 'web-console', '~> 2.0', group: :development
 
-gem 'puma'
+gem 'puma', '~> 3.12'
