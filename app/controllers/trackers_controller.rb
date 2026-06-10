@@ -18,7 +18,7 @@ class TrackersController < ApplicationController
 
 
     respond_to do |format|
-      format.all { render :nothing => true }
+      format.all { head :ok }
     end
   end
 
@@ -41,7 +41,7 @@ class TrackersController < ApplicationController
     @computer.record_activity_log(ComputerActivityLog::ACTION_LOGOFF)
 
     respond_to do |format|
-      format.all { render :nothing => true }
+      format.all { head :ok }
     end
   end
 
@@ -61,7 +61,7 @@ class TrackersController < ApplicationController
     @computer.save
 
     respond_to do |format|
-      format.all { render :nothing => true }
+      format.all { head :ok }
     end
   end
 end
