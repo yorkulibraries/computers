@@ -1,5 +1,7 @@
 source 'https://rubygems.org'
 
+ruby '2.7.8'
+
 gem 'rails', '~> 5.2.0'
 
 
@@ -47,16 +49,16 @@ group :development, :test do
   gem "binding_of_caller", "0.7.2"
 
   ## defaults
-  gem 'byebug', "3.5.1" # Call 'byebug' anywhere in the code to stop execution and get a debugger console
+  gem 'byebug', "~> 11.1" # Call 'byebug' anywhere in the code to stop execution and get a debugger console
 
   gem 'spring', "1.3.6"
 
   ## testing specific
   gem 'factory_girl_rails', "4.5.0"
   gem "minitest", "5.5.1"
-  gem 'shoulda', "3.5"
-  gem 'shoulda-matchers', "2.8.0"
-  gem 'shoulda-context', "1.2.1"
+  gem 'shoulda', "~> 4.0"
+  gem 'shoulda-matchers', "~> 4.5"
+  gem 'shoulda-context', "~> 2.0"
   gem 'database_cleaner', "1.2.0"
   gem 'rails-controller-testing', "~> 1.0"
 
