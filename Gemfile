@@ -54,7 +54,7 @@ group :development, :test do
   gem 'spring', "1.3.6"
 
   ## testing specific
-  gem 'factory_girl_rails', "4.5.0"
+  gem 'factory_bot_rails', "~> 6.2"
   gem "minitest", "5.5.1"
   gem 'shoulda', "~> 4.0"
   gem 'shoulda-matchers', "~> 4.5"
