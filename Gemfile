@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-gem 'rails', '~> 5.0.0'
+gem 'rails', '~> 5.1.0'
 
 
 ## DATABASES
@@ -11,7 +11,7 @@ end
 ## RAILS DEPENDENCIES
 gem 'sass-rails', '~> 5.0'
 gem 'uglifier', '>= 1.3.0'
-gem 'coffee-rails', '~> 4.1.0'
+gem 'coffee-rails', '~> 4.2'
 gem 'globalid', '< 1.0'
 gem 'jbuilder', '~> 2.0'
 gem 'nokogiri', '< 1.14'
@@ -23,7 +23,7 @@ gem 'jquery-rails', "~> 4.4"
 gem 'jquery-ui-rails', "4.2.0"
 gem 'bootstrap-sass', '3.3.7'
 gem 'simple_form', "~> 3.5.0"
-gem "font-awesome-rails", '4.6.3.1'
+gem "font-awesome-rails", '~> 4.7'
 
 ## TOOLS AND PLUGINS
 gem 'rufus-scheduler', "3.0.9"
