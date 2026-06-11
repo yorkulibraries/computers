@@ -1,6 +1,6 @@
 source 'https://rubygems.org'
 
-gem 'rails', '~> 5.1.0'
+gem 'rails', '~> 5.2.0'
 
 
 ## DATABASES
@@ -22,7 +22,7 @@ gem "tilt", "1.4.1"
 gem 'jquery-rails', "~> 4.4"
 gem 'jquery-ui-rails', "4.2.0"
 gem 'bootstrap-sass', '3.3.7'
-gem 'simple_form', "~> 3.5.0"
+gem 'simple_form', "~> 4.1"
 gem "font-awesome-rails", '~> 4.7'
 
 ## TOOLS AND PLUGINS
@@ -58,13 +58,13 @@ group :development, :test do
   gem 'shoulda-matchers', "2.8.0"
   gem 'shoulda-context', "1.2.1"
   gem 'database_cleaner', "1.2.0"
-  gem 'rails-controller-testing'
+  gem 'rails-controller-testing', "~> 1.0"
 
   ## development helpers
   gem "faker", "1.4.3"
 
   ## user sim testing
-  gem "capybara", "2.1.0"
+  gem "capybara", "~> 2.18"
 
 end
 
