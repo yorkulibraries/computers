@@ -28,7 +28,7 @@ class LocationsControllerTest < ActionController::TestCase
 
      should "create a new location" do
        assert_difference('Location.count') do
-         post :create, location: attributes_for(:location)
+         post :create, params: { location: attributes_for(:location) }
          location = assigns(:location)
          assert_equal 0, location.errors.size, "Should be no errors"
          assert_redirected_to locations_path
@@ -37,20 +37,20 @@ class LocationsControllerTest < ActionController::TestCase
      end
 
      should "show location details" do
-       get :show, id: @location
+       get :show, params: { id: @location }
        assert_response :success
        assert_template :show
      end
 
      should "show get edit form" do
-       get :edit, id: @location
+       get :edit, params: { id: @location }
        assert_response :success
      end
 
      should "update an existing location" do
        old_location_name = @location.name
 
-       patch :update, id: @location.id, location: { name: "Scott Library" }
+       patch :update, params: { id: @location.id, location: { name: "Scott Library" } }
        location = assigns(:location)
        assert_equal 0, location.errors.size, "Location name did not update"
        assert_response :redirect
@@ -65,7 +65,7 @@ class LocationsControllerTest < ActionController::TestCase
        loc = create(:location)
 
        assert_no_difference('Location.unscoped.count', "Location was not removed, but flag set") do
-         post :destroy, id: loc.id
+         post :destroy, params: { id: loc.id }
          location = assigns(:location)
          assert location.deleted, "Deleted flag was not set"
 

@@ -12,7 +12,7 @@ class SoftwarePackagesControllerTest < ActionController::TestCase
 
    should "create a new software_package" do
      assert_difference('SoftwarePackage.count') do
-       post :create, software_package: attributes_for(:software_package), image_id: @image.id
+       post :create, params: { software_package: attributes_for(:software_package), image_id: @image.id }
        software_package = assigns(:software_package)
        assert_equal 0, software_package.errors.size, "Should be no errors #{software_package.errors.messages}"
        assert_redirected_to @image
@@ -23,7 +23,7 @@ class SoftwarePackagesControllerTest < ActionController::TestCase
    should "show software_package details" do
      software_package = create(:software_package, image: @image)
 
-     get :show, id: software_package, image_id: @image.id
+     get :show, params: { id: software_package, image_id: @image.id }
      assert_response :success
      assert_template :show
    end
@@ -31,7 +31,7 @@ class SoftwarePackagesControllerTest < ActionController::TestCase
    should "show get edit form" do
      software_package = create(:software_package, image: @image)
 
-     get :edit, id: software_package, image_id: @image.id
+     get :edit, params: { id: software_package, image_id: @image.id }
      assert_response :success
    end
 
@@ -40,7 +40,7 @@ class SoftwarePackagesControllerTest < ActionController::TestCase
 
      old_software_package_name = software_package.name
 
-     patch :update, id: software_package.id, software_package: { name: "word2" }, image_id: @image.id
+     patch :update, params: { id: software_package.id, software_package: { name: "word2" }, image_id: @image.id }
      software_package = assigns(:software_package)
      assert_equal 0, software_package.errors.size, "Area name should update"
      assert_response :redirect
@@ -55,7 +55,7 @@ class SoftwarePackagesControllerTest < ActionController::TestCase
      software_package = create(:software_package, image: @image)
 
      assert_difference('SoftwarePackage.unscoped.count', -1) do
-       post :destroy, id: software_package.id, image_id: @image.id
+       post :destroy, params: { id: software_package.id, image_id: @image.id }
 
        assert_response :redirect
        assert_redirected_to @image

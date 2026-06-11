@@ -6,7 +6,7 @@ class StatusControllerTest < ActionController::TestCase
     create_list(:computer, 3)
     create_list(:computer, 2, current_username: nil)
 
-    get :index, format: :json
+    get :index, params: { format: :json }
     assert_response :success
     locations = JSON.parse(@response.body)
     assert_equal 5, locations.size
@@ -23,15 +23,15 @@ class StatusControllerTest < ActionController::TestCase
     create_list(:computer, 4, attached_attributes.merge(last_user_activity: @before_interval)) # keeping alive
     create_list(:computer, 3, attached_attributes.merge(last_user_activity: nil)) # never kept alive
 
-    get :by_status, status: "not_staying_active"
+    get :by_status, params: { status: "not_staying_active" }
     computers = assigns(:computers)
     assert_equal 2, computers.count, "Not Keeping Alive Should be 2"
 
-    get :by_status, status: "staying_active"
+    get :by_status, params: { status: "staying_active" }
     computers = assigns(:computers)
     assert_equal 4, computers.count, "should be 4"
 
-    get :by_status, status: "never_used"
+    get :by_status, params: { status: "never_used" }
     computers = assigns(:computers)
     assert_equal 3, computers.count, "should be 3"
   end

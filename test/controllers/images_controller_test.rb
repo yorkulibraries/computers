@@ -26,11 +26,11 @@ class ImagesControllerTest < ActionController::TestCase
       create(:image, name: "tesla")
       create(:image, name: "whatdoyouwant")
 
-      get :index, q: "te"
+      get :index, params: { q: "te" }
       images = assigns(:images)
       assert_equal 2, images.size, "Should be 2"
 
-      get :index, q: i.name
+      get :index, params: { q: i.name }
       images = assigns(:images)
       assert_equal 1, images.size, "Should be 1"
       assert_equal i.name, images.first.name, "Should be test"
@@ -44,7 +44,7 @@ class ImagesControllerTest < ActionController::TestCase
 
     should "create a new image" do
      assert_difference('Image.count') do
-       post :create, image: attributes_for(:image)
+       post :create, params: { image: attributes_for(:image) }
        image = assigns(:image)
        assert_equal 0, image.errors.size, "Should be no errors"
        assert_redirected_to images_path
@@ -53,20 +53,20 @@ class ImagesControllerTest < ActionController::TestCase
     end
 
     should "show image details" do
-     get :show, id: @image
+     get :show, params: { id: @image }
      assert_response :success
      assert_template :show
     end
 
     should "show get edit form" do
-     get :edit, id: @image
+     get :edit, params: { id: @image }
      assert_response :success
     end
 
     should "update an existing location" do
      old_image_name = @image.name
 
-     patch :update, id: @image.id, image: { name: "WinXP" }
+     patch :update, params: { id: @image.id, image: { name: "WinXP" } }
      image = assigns(:image)
      assert_equal 0, image.errors.size, "image name did not update"
      assert_response :redirect
@@ -80,7 +80,7 @@ class ImagesControllerTest < ActionController::TestCase
     should  "delete image" do
      i = create(:image)
      assert_no_difference('Image.unscoped.count', "image was not removed, but deleted flag was set") do
-       delete :destroy, id: i.id
+       delete :destroy, params: { id: i.id }
      end
 
      i.reload

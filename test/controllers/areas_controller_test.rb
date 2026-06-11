@@ -14,7 +14,7 @@ class AreasControllerTest < ActionController::TestCase
     should "list all areas" do
        create_list(:area, 10, location: @location)
 
-       get :index, location_id: @location.id
+       get :index, params: { location_id: @location.id }
        assert_template :index
        areas  = assigns(:areas)
        assert_equal 10, areas.size, "10 areas"
@@ -22,14 +22,14 @@ class AreasControllerTest < ActionController::TestCase
 
      should "show new area form" do
 
-       get :new, location_id: @location.id
+       get :new, params: { location_id: @location.id }
        assert_response :success
        assert_template :new
      end
 
      should "create a new area" do
        assert_difference('Area.count') do
-         post :create, area: attributes_for(:area, floor_id: @location.floors.first.id), location_id: @location.id
+         post :create, params: { area: attributes_for(:area, floor_id: @location.floors.first.id), location_id: @location.id }
          area = assigns(:area)
          assert_equal 0, area.errors.size, "Should be no errors #{area.errors.messages}"
          assert_redirected_to location_areas_path(@location)
@@ -40,7 +40,7 @@ class AreasControllerTest < ActionController::TestCase
      should "show Area details" do
        area = create(:area, location: @location)
 
-       get :show, id: area, location_id: @location.id
+       get :show, params: { id: area, location_id: @location.id }
        assert_response :success
        assert_template :show
      end
@@ -48,7 +48,7 @@ class AreasControllerTest < ActionController::TestCase
      should "show get edit form" do
        area = create(:area, location: @location)
 
-       get :edit, id: area, location_id: @location.id
+       get :edit, params: { id: area, location_id: @location.id }
        assert_response :success
      end
 
@@ -57,7 +57,7 @@ class AreasControllerTest < ActionController::TestCase
 
        old_area_name = area.name
 
-       patch :update, id: area.id, area: { name: "2rd area" }, location_id: @location.id
+       patch :update, params: { id: area.id, area: { name: "2rd area" }, location_id: @location.id }
        area = assigns(:area)
        assert_equal 0, area.errors.size, "Area name should update"
        assert_response :redirect
@@ -72,7 +72,7 @@ class AreasControllerTest < ActionController::TestCase
        f = create(:area, location: @location)
 
        assert_no_difference('Area.unscoped.count', "Area was not removed, but flag set") do
-         post :destroy, id: f.id, location_id: @location.id
+         post :destroy, params: { id: f.id, location_id: @location.id }
          area = assigns(:area)
          assert area.deleted?, "Deleted flag was not set"
 
@@ -84,7 +84,7 @@ class AreasControllerTest < ActionController::TestCase
 
      should "show computer lists" do
        area = create(:area, location: @location)
-       get :computer_list, location_id: @location.id, id: area.id
+       get :computer_list, params: { location_id: @location.id, id: area.id }
        assert_response :success
      end
 

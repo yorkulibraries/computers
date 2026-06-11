@@ -16,7 +16,7 @@ class FloorsControllerTest < ActionController::TestCase
     should "list all floors" do
        create_list(:floor, 10, location: @location)
 
-       get :index, location_id: @location.id
+       get :index, params: { location_id: @location.id }
        assert_template :index
        floors  = assigns(:floors)
        assert_equal 10, floors.size, "10 floors"
@@ -24,14 +24,14 @@ class FloorsControllerTest < ActionController::TestCase
 
      should "show new floor form" do
 
-       get :new, location_id: @location.id
+       get :new, params: { location_id: @location.id }
        assert_response :success
        assert_template :new
      end
 
      should "create a new floor" do
        assert_difference('Floor.count') do
-         post :create, floor: attributes_for(:floor), location_id: @location.id
+         post :create, params: { floor: attributes_for(:floor), location_id: @location.id }
          floor = assigns(:floor)
          assert_equal 0, floor.errors.size, "Should be no errors"
          assert_redirected_to location_floors_path(@location)
@@ -42,7 +42,7 @@ class FloorsControllerTest < ActionController::TestCase
      should "show floor details" do
        floor = create(:floor, location: @location)
 
-       get :show, id: floor, location_id: @location.id
+       get :show, params: { id: floor, location_id: @location.id }
        assert_response :success
        assert_template :show
      end
@@ -50,7 +50,7 @@ class FloorsControllerTest < ActionController::TestCase
      should "show get edit form" do
        floor = create(:floor, location: @location)
 
-       get :edit, id: floor, location_id: @location.id
+       get :edit, params: { id: floor, location_id: @location.id }
        assert_response :success
      end
 
@@ -59,7 +59,7 @@ class FloorsControllerTest < ActionController::TestCase
 
        old_floor_name = floor.name
 
-       patch :update, id: floor.id, floor: { name: "2rd floor" }, location_id: @location.id
+       patch :update, params: { id: floor.id, floor: { name: "2rd floor" }, location_id: @location.id }
        floor = assigns(:floor)
        assert_equal 0, floor.errors.size, "Floor name should update"
        assert_response :redirect
@@ -74,7 +74,7 @@ class FloorsControllerTest < ActionController::TestCase
        f = create(:floor, location: @location)
 
        assert_no_difference('Floor.unscoped.count', "Floor was not removed, but flag set") do
-         post :destroy, id: f.id, location_id: @location.id
+         post :destroy, params: { id: f.id, location_id: @location.id }
          floor = assigns(:floor)
          assert floor.deleted?, "Deleted flag was not set"
 
