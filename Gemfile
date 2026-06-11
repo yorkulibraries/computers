@@ -2,7 +2,7 @@ source 'https://rubygems.org'
 
 ruby '2.7.8'
 
-gem 'rails', '~> 6.0.0'
+gem 'rails', '~> 6.1.0'
 
 
 ## DATABASES
@@ -33,7 +33,7 @@ gem 'ipaddress', "0.8.0"
 gem 'carrierwave', "1.3.2"
 gem "mini_magick", "4.9.4"
 gem 'remotipart', '~> 1.2'
-gem 'best_in_place', '3.0.3'
+gem 'best_in_place', '~> 3.1'
 
 
 # DEPLOYMENT
@@ -63,7 +63,7 @@ group :development, :test do
   gem 'rails-controller-testing', "~> 1.0"
 
   ## development helpers
-  gem "faker", "1.4.3"
+  gem "faker", "~> 2.23"
 
   ## user sim testing
   gem "capybara", "~> 2.18"
