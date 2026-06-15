@@ -12,8 +12,8 @@ end
 
 ## RAILS DEPENDENCIES
 gem 'sass-rails', '~> 5.0'
+gem 'sprockets-rails'
 gem 'uglifier', '>= 1.3.0'
-gem 'coffee-rails', '~> 4.2'
 gem 'globalid', '< 1.0'
 gem 'jbuilder', '~> 2.0'
 gem 'nokogiri', '< 1.14'
