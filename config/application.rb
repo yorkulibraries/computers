@@ -13,6 +13,13 @@ module PcAccess
     config.load_defaults 5.1
     config.autoloader = :zeitwerk
     config.active_support.cache_format_version = 7.0
+    config.secret_key_base = if Rails.env.production?
+      ENV["SECRET_KEY_BASE"]
+    elsif Rails.env.test?
+      "e04e90410231a25504284329a554fae60aa15dcddf4d2ae1e7b8dba8e61d0b1c65d58eb4b80f6b8a0946df7974253f187ff26ef576d72b189356b379432d4df7"
+    else
+      "8cfafd3708360581375c24d9d94d0507d6913e476a92bffcf059d013fc034355ccc206abcc03ec8cbc4051896f31c8a8a0905ade860c8a10f6102e0ebce350cf"
+    end
 
     # Settings in config/environments/* take precedence over those specified here.
     # Application configuration should go into files in config/initializers
