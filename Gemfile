@@ -1,13 +1,13 @@
 source 'https://rubygems.org'
 
-ruby '2.7.8'
+ruby '3.2.11'
 
 gem 'rails', '~> 6.1.0'
 
 
 ## DATABASES
 group :production do
-  gem 'mysql2', '0.5.3'
+  gem 'mysql2', '~> 0.5'
 end
 
 ## RAILS DEPENDENCIES
@@ -17,7 +17,6 @@ gem 'uglifier', '>= 1.3.0'
 gem 'globalid', '< 1.0'
 gem 'jbuilder', '~> 2.0'
 gem 'nokogiri', '< 1.14'
-gem 'sdoc', '~> 0.4.0', group: :doc
 
 ## TWITTER BOOTSTRAP, SIMPLE_FORM & FONTAWESOME
 gem "tilt", "1.4.1"
@@ -45,8 +44,8 @@ gem 'capistrano-rbenv', "2.1.0"
 group :development, :test do
   gem 'sqlite3', "~> 1.4"
   
-  gem "better_errors", "2.8.0"
-  gem "binding_of_caller", "0.7.2"
+  gem "better_errors", "~> 2.10"
+  gem "binding_of_caller", "~> 1.0"
 
   ## defaults
   gem 'byebug', "~> 11.1" # Call 'byebug' anywhere in the code to stop execution and get a debugger console
@@ -55,7 +54,7 @@ group :development, :test do
 
   ## testing specific
   gem 'factory_bot_rails', "~> 6.2"
-  gem "minitest"
+  gem "minitest", "~> 5.26"
   gem 'shoulda-matchers'
   gem 'shoulda-context'
   gem 'rails-controller-testing', "~> 1.0"
@@ -79,6 +78,6 @@ group :live_reload do
   gem "rack-livereload", "0.3.16"
 end
 
-gem 'web-console', '~> 2.0', group: :development
+gem 'web-console', '~> 4.2', group: :development
 
 gem 'puma', '~> 3.12'
