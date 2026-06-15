@@ -10,8 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_06_11_183049) do
-
+ActiveRecord::Schema[7.0].define(version: 2026_06_15_192952) do
   create_table "areas", force: :cascade do |t|
     t.string "name"
     t.string "department"
@@ -21,29 +20,29 @@ ActiveRecord::Schema.define(version: 2026_06_11_183049) do
     t.boolean "deleted", default: false, null: false
     t.integer "location_id"
     t.integer "floor_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
   end
 
   create_table "computer_activity_logs", force: :cascade do |t|
     t.integer "computer_id"
     t.string "ip"
-    t.datetime "activity_date"
+    t.datetime "activity_date", precision: nil
     t.string "action"
     t.string "username"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
   end
 
   create_table "computers", force: :cascade do |t|
     t.string "ip"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "current_username"
     t.string "previous_username"
-    t.datetime "last_ping"
+    t.datetime "last_ping", precision: nil
     t.integer "location_id"
-    t.datetime "last_user_activity"
+    t.datetime "last_user_activity", precision: nil
     t.integer "area_id"
     t.boolean "offline", default: false, null: false
     t.string "hostname"
@@ -59,23 +58,23 @@ ActiveRecord::Schema.define(version: 2026_06_11_183049) do
     t.boolean "deleted", default: false, null: false
     t.string "map"
     t.integer "location_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
   end
 
   create_table "images", force: :cascade do |t|
     t.string "name"
     t.string "os_name"
     t.string "os_version"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.boolean "deleted", default: false, null: false
   end
 
   create_table "locations", force: :cascade do |t|
     t.string "name"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "map"
     t.string "ip_subnets"
     t.boolean "active", default: true, null: false
@@ -90,11 +89,11 @@ ActiveRecord::Schema.define(version: 2026_06_11_183049) do
     t.string "local_hostname"
     t.boolean "public_ip_used"
     t.boolean "local_ip_used"
-    t.datetime "last_ping"
+    t.datetime "last_ping", precision: nil
     t.string "local_used_by"
     t.string "public_used_by"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
   end
 
   create_table "software_packages", force: :cascade do |t|
@@ -102,8 +101,8 @@ ActiveRecord::Schema.define(version: 2026_06_11_183049) do
     t.string "version"
     t.string "note"
     t.integer "image_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
   end
 
 end
