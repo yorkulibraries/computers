@@ -55,11 +55,9 @@ group :development, :test do
 
   ## testing specific
   gem 'factory_bot_rails', "~> 6.2"
-  gem "minitest", "5.5.1"
-  gem 'shoulda', "~> 4.0"
-  gem 'shoulda-matchers', "~> 4.5"
-  gem 'shoulda-context', "~> 2.0"
-  gem 'database_cleaner', "1.2.0"
+  gem "minitest"
+  gem 'shoulda-matchers'
+  gem 'shoulda-context'
   gem 'rails-controller-testing', "~> 1.0"
 
   ## development helpers
