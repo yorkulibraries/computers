@@ -13,6 +13,7 @@ module PcAccess
     config.load_defaults 5.1
     config.autoloader = :zeitwerk
     config.active_support.cache_format_version = 7.0
+    config.active_support.to_time_preserves_timezone = :zone
     config.secret_key_base = if Rails.env.production?
       ENV["SECRET_KEY_BASE"]
     elsif Rails.env.test?

@@ -2,7 +2,7 @@ source 'https://rubygems.org'
 
 ruby '3.2.11'
 
-gem 'rails', '~> 7.2.0'
+gem 'rails', '~> 8.0.0'
 
 
 ## DATABASES
@@ -41,7 +41,7 @@ gem 'capistrano-bundler', "1.2.0"
 gem 'capistrano-rbenv', "2.1.0"
 
 group :development, :test do
-  gem 'sqlite3', "~> 1.4"
+  gem 'sqlite3', "~> 2.1"
   
   gem "better_errors", "~> 2.10"
   gem "binding_of_caller", "~> 1.0"
