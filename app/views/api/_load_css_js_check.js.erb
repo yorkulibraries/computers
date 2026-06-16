@@ -15,13 +15,13 @@ function pc_access_load_script(path) {
 
 // Check if jquery exists and load it if it doesn't
 if (!window.jQuery) {
-  jq_path = 'https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js';
+  jq_path = '<%= path_to_url(asset_path("jquery.js")) %>';
 
   pc_access_load_script(jq_path);
 }
 
 if (!window.$.rails) {
-  jq_ujs_path = 'https://raw.githubusercontent.com/rails/jquery-ujs/master/src/rails.js';
+  jq_ujs_path = '<%= path_to_url(asset_path("jquery_ujs.js")) %>';
   pc_access_load_script(jq_ujs_path);
 }
 
