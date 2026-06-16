@@ -1,4 +1,4 @@
-class ReorgLocationAndComputersModels < ActiveRecord::Migration
+class ReorgLocationAndComputersModels < ActiveRecord::Migration[4.2]
   def change
 
     ### LOCATIONS CHANGES

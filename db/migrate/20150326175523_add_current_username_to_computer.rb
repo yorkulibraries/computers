@@ -1,4 +1,4 @@
-class AddCurrentUsernameToComputer < ActiveRecord::Migration
+class AddCurrentUsernameToComputer < ActiveRecord::Migration[4.2]
   def change
     add_column :computers, :current_username, :string
   end

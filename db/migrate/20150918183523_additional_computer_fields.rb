@@ -1,4 +1,4 @@
-class AdditionalComputerFields < ActiveRecord::Migration
+class AdditionalComputerFields < ActiveRecord::Migration[4.2]
   def change
 
     add_column :computers, :area_id, :integer unless column_exists? :computers, :area_id

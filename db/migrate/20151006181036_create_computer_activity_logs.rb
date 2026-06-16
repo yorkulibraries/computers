@@ -1,4 +1,4 @@
-class CreateComputerActivityLogs < ActiveRecord::Migration
+class CreateComputerActivityLogs < ActiveRecord::Migration[4.2]
   def change
     create_table :computer_activity_logs do |t|
       t.integer :computer_id

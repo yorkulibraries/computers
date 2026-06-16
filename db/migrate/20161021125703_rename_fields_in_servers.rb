@@ -1,4 +1,4 @@
-class RenameFieldsInServers < ActiveRecord::Migration
+class RenameFieldsInServers < ActiveRecord::Migration[4.2]
   def change
     rename_column :servers, :administrator, :public_used_by
     rename_column :servers, :note, :local_used_by

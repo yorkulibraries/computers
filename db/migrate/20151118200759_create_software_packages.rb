@@ -1,4 +1,4 @@
-class CreateSoftwarePackages < ActiveRecord::Migration
+class CreateSoftwarePackages < ActiveRecord::Migration[4.2]
   def change
     create_table :software_packages do |t|
       t.string :name
